@@ -24,7 +24,7 @@ public class QQLand extends JFrame implements ActionListener{
 	private JButton ExitBtn = null;
 	private JButton MinFramBtn = null;	
 	static QQLand thisClass = new QQLand();
-	/*???????????????*/
+	/*下面用于拖动窗体*/
 	Point loc = null;    
 	Point tmp = null;    
 	boolean isDragged = false;
@@ -54,12 +54,12 @@ public class QQLand extends JFrame implements ActionListener{
 			GetbackLb.setForeground(new Color(51, 94, 255));
 			GetbackLb.setSize(new Dimension(49, 19));
 			GetbackLb.setLocation(new Point(318, 53));
-			GetbackLb.setText("???????");
+			GetbackLb.setText("找回密码");
 			RegistrationLb = new JLabel();
 			RegistrationLb.setBounds(new Rectangle(318, 17, 49, 19));
 			RegistrationLb.setFont(new Font("Dialog", Font.PLAIN, 12));
 			RegistrationLb.setForeground(new Color(0, 94, 255));
-			RegistrationLb.setText("??????");
+			RegistrationLb.setText("注册账号");
 			CentralPanel =new JImagePane(new ImageIcon("images/QQcenter.jpg").getImage(), JImagePane.SCALED);
 			CentralPanel.setLayout(null);
 			CentralPanel.setSize(new Dimension(376, 118));
@@ -124,14 +124,12 @@ public class QQLand extends JFrame implements ActionListener{
 		return HeadImagePanel;
 	}  
 	
-	private void setDragable() {//???????????????
+	private void setDragable() {//下面拖动窗体的方法
 		this.addMouseListener(new java.awt.event.MouseAdapter() {
-			@Override
-            public void mouseReleased(java.awt.event.MouseEvent e) {
+			public void mouseReleased(java.awt.event.MouseEvent e) {
 				isDragged = false;
 				thisClass.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 			}
-            @Override
 			public void mousePressed(java.awt.event.MouseEvent e) {
 				tmp = new Point(e.getX(), e.getY());
 				isDragged = true;
@@ -139,8 +137,7 @@ public class QQLand extends JFrame implements ActionListener{
 			}
 		});
 		this.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-            @Override
-            public void mouseDragged(java.awt.event.MouseEvent e) {
+			public void mouseDragged(java.awt.event.MouseEvent e) {
 				if (isDragged) {
 					loc = new Point(thisClass.getLocation().x + e.getX()
 							- tmp.x, thisClass.getLocation().y + e.getY()
@@ -150,12 +147,12 @@ public class QQLand extends JFrame implements ActionListener{
 			}
 		});
 	} 
-	//?????????????????
+	//上面是拖动窗体的方法
 	private JCheckBox getRememberPassCheckBox() {
 		if (RememberPassCheckBox == null) {
 			RememberPassCheckBox = new JCheckBox();
 			RememberPassCheckBox.setOpaque(false);
-			RememberPassCheckBox.setText("???????");
+			RememberPassCheckBox.setText("记住密码");
 			RememberPassCheckBox.setLocation(new Point(159, 78));
 			RememberPassCheckBox.setFont(new Font("Dialog", Font.PLAIN, 12));
 			RememberPassCheckBox.setSize(new Dimension(73, 17));
@@ -170,7 +167,7 @@ public class QQLand extends JFrame implements ActionListener{
 			AutomaticLoginCheckBox.setFont(new Font("Dialog", Font.PLAIN, 12));
 			AutomaticLoginCheckBox.setSize(new Dimension(77, 16));
 			AutomaticLoginCheckBox.setLocation(new Point(235, 78));
-			AutomaticLoginCheckBox.setText("??????");
+			AutomaticLoginCheckBox.setText("自动登录");
 		}
 		return AutomaticLoginCheckBox;
 	}
@@ -181,18 +178,18 @@ public class QQLand extends JFrame implements ActionListener{
 			LandBtn.setOpaque(false);
 			LandBtn.setLocation(new Point(310, 10));
 			LandBtn.setSize(new Dimension(60, 20));
-			LandBtn.setText("???");
+			LandBtn.setText("登陆");
 			LandBtn.setHorizontalTextPosition(SwingConstants.CENTER);
 			LandBtn.setFont(new Font("Dialog", Font.PLAIN, 12));
 			LandBtn.setIcon(new ImageIcon(getClass().getResource("images/landing.gif")));
 			LandBtn.setBackground(new Color(2,2,2));
 
 			LandBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override
 				public void mouseClicked(java.awt.event.MouseEvent e) {
 					//System.out.println("mouseClicked()"); // TODO Auto-generated Event stub mouseClicked()
+					QQMainFace QQMain=new QQMainFace();
 					thisClass.setVisible(false);
-					QQMainFace.thisClass.show();
+					QQMain.thisClass.show();
 					
 				}
 			});
@@ -230,7 +227,6 @@ public class QQLand extends JFrame implements ActionListener{
 			ExitBtn.setSize(new Dimension(34, 20));
 			ExitBtn.setBackground(new Color(2,2,2));
 			ExitBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override
 				public void mouseClicked(java.awt.event.MouseEvent e) {
 					System.exit(0);
 				}
@@ -247,8 +243,7 @@ public class QQLand extends JFrame implements ActionListener{
 			MinFramBtn.setSize(new Dimension(30, 20));
 			MinFramBtn.setBackground(new Color(2, 2, 2));
 			MinFramBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override
-                public void mouseClicked(java.awt.event.MouseEvent e) {
+				public void mouseClicked(java.awt.event.MouseEvent e) {
 					thisClass.setExtendedState(JFrame.ICONIFIED); 
 				}
 			});
@@ -282,8 +277,8 @@ private void StateMenu(){
 	jMenu.setIcon(icmr);	
 	jMenu.setOpaque(false);
 	String imageStr[]={"zx.jpg","ys.jpg","qw.jpg"};
-	String NameStr[]={"????","????","Q??"};
-	//String NameStrs[][]={{"????","????","Q??"},{"zx.jpg","ys.jpg","qw.jpg"}};	
+	String NameStr[]={"在线","隐身","Q我"};
+	//String NameStrs[][]={{"在线","隐身","Q我"},{"zx.jpg","ys.jpg","qw.jpg"}};	
 	for(int i=0;i<3;i++)
 	{
 		ImageIcon  ic = new ImageIcon("images/"+imageStr[i]);
@@ -301,8 +296,7 @@ private void StateMenu(){
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
+			public void run() {
 				
 				thisClass.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 				thisClass.setVisible(true);
@@ -319,8 +313,6 @@ private void StateMenu(){
 		toCenter();
 	
 	}
-
-    @Override
 	public void actionPerformed(ActionEvent e){
 
 	    JMenuItem target = (JMenuItem)e.getSource();
@@ -328,10 +320,10 @@ private void StateMenu(){
 	    String actionCommand = target.getText();
 	    ImageIcon  ic = (ImageIcon)target.getIcon();
 	    jMenu.setIcon(ic);
-	    if(actionCommand.equals("????")){//do something}
+	    if(actionCommand.equals("隐身")){//do something}
 	    		//dd();    	
-	    	   System.out.print("???????????");
-	    //????
+	    	   System.out.print("具体实现的方法");
+	    //……
 	    }
 	}
 	
@@ -356,7 +348,7 @@ private void StateMenu(){
 		return jContentPane;
 	}
 	
-	public void toCenter() {//???????
+	public void toCenter() {//居中显示
         Toolkit kit = Toolkit.getDefaultToolkit();    
         Dimension screenSize = kit.getScreenSize();   
         int screenWidth = screenSize.width / 2;         

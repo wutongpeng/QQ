@@ -2,8 +2,7 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 import javax.swing.*;
 public class IconRenderer extends JLabel implements ListCellRenderer{
-
-    @Override
+	
    public Component getListCellRendererComponent(JList list, Object obj, int row, boolean sel, boolean hasFocus) 
    {
       Object[] cell = (Object[])obj;   //得到行的参数

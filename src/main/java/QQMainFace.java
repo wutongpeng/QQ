@@ -88,7 +88,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 
 	private void initialize() {
 		hmdLabel = new JLabel();
-		hmdLabel.setText("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+		hmdLabel.setText("ºÚÃûµ¥");
 		hmdLabel.setIcon(rightIcon);
 		hmdLabel.setSize(new Dimension(275, 25));
 		hmdLabel.setLocation(new Point(0, 290));
@@ -108,7 +108,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 			}
 		});
 		txLabel = new JLabel();
-		txLabel.setText("Í¬ï¿½ï¿½");
+		txLabel.setText("Í¬ÊÂ");
 		txLabel.setIcon(rightIcon);
 		txLabel.setSize(new Dimension(275, 25));
 		txLabel.setLocation(new Point(0, 262));
@@ -130,7 +130,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 		});
 
 		jLabel = new JLabel();
-		jLabel.setText("ï¿½ÒµÄºï¿½ï¿½ï¿½");
+		jLabel.setText("ÎÒµÄºÃÓÑ");
 		jLabel.setIcon(DownIcon);
 		jLabel.setSize(new Dimension(278, 25));
 		jLabel.setLocation(new Point(0, 5));
@@ -205,7 +205,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 			SpaceLabel.setFont(new Font("Dialog", Font.PLAIN, 12));
 			SpaceLabel.setSize(new Dimension(40, 20));
 			UserNameLabel = new JLabel();
-			UserNameLabel.setText("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+			UserNameLabel.setText("Òý³µÂô½¬ÕßÁ÷");
 			UserNameLabel.setLocation(new Point(130, 30));
 			UserNameLabel.setForeground(Color.white);
 			UserNameLabel.setFont(new Font("Dialog", Font.BOLD, 12));
@@ -292,7 +292,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 		return jPanel;
 	}
 
-	public void toCenter() {// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾
+	public void toCenter() {// ¾ÓÖÐÏÔÊ¾
 		Toolkit kit = Toolkit.getDefaultToolkit();
 		Dimension screenSize = kit.getScreenSize();
 		int screenWidth = screenSize.width / 2;
@@ -302,7 +302,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 		this.setLocation(screenWidth - width / 2, screenHeight - height / 2);
 	}
 
-	private void setDragable() {// ï¿½ï¿½ï¿½ï¿½ï¿½Ï¶ï¿½ï¿½ï¿½ï¿½ï¿½Ä·ï¿½ï¿½ï¿½
+	private void setDragable() {// ÏÂÃæÍÏ¶¯´°ÌåµÄ·½·¨
 		this.addMouseListener(new java.awt.event.MouseAdapter() {
 			public void mouseReleased(java.awt.event.MouseEvent e) {
 				isDragged = false;
@@ -426,8 +426,8 @@ public class QQMainFace extends JFrame implements ActionListener {
 		jMenu.setIcon(icmr);
 		jMenu.setOpaque(false);
 		String imageStr[] = { "zx.jpg", "ys.jpg", "qw.jpg" };
-		String NameStr[] = { "ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½", "Qï¿½ï¿½" };
-		// String NameStrs[][]={{"ï¿½ï¿½ï¿½ï¿½","ï¿½ï¿½ï¿½ï¿½","Qï¿½ï¿½"},{"zx.jpg","ys.jpg","qw.jpg"}};
+		String NameStr[] = { "ÔÚÏß", "ÒþÉí", "QÎÒ" };
+		// String NameStrs[][]={{"ÔÚÏß","ÒþÉí","QÎÒ"},{"zx.jpg","ys.jpg","qw.jpg"}};
 		for (int i = 0; i < 3; i++) {
 			ImageIcon ic = new ImageIcon("images/" + imageStr[i]);
 			jMenuItems[i] = new JMenuItem(NameStr[i], ic);
@@ -449,10 +449,10 @@ public class QQMainFace extends JFrame implements ActionListener {
 		String actionCommand = target.getText();
 		ImageIcon ic = (ImageIcon) target.getIcon();
 		jMenu.setIcon(ic);
-		if (actionCommand.equals("ï¿½ï¿½ï¿½ï¿½")) {// do something}
+		if (actionCommand.equals("ÒþÉí")) {// do something}
 			// dd();
-			System.out.print("ï¿½ï¿½ï¿½ï¿½Êµï¿½ÖµÄ·ï¿½ï¿½ï¿½");
-			// ï¿½ï¿½ï¿½ï¿½
+			System.out.print("¾ßÌåÊµÏÖµÄ·½·¨");
+			// ¡­¡­
 		}
 	}
 
@@ -464,7 +464,7 @@ public class QQMainFace extends JFrame implements ActionListener {
 	private JTextField getSignatureText() {
 		if (SignatureText == null) {
 			SignatureText = new JTextField();
-			SignatureText.setText("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¼");
+			SignatureText.setText("½ô±§»³ÖÐÓñ£¬Ç³»­¾µÖÐÃ¼");
 			SignatureText.setSize(new Dimension(162, 20));
 			SignatureText.setLocation(new Point(80, 55));
 			SignatureText.setOpaque(false);
@@ -494,12 +494,12 @@ public class QQMainFace extends JFrame implements ActionListener {
 		return hyScrollPane;
 	}
 
-	private void getTab_GroupPanel() { // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð±ï¿½
+	private void getTab_GroupPanel() { // ³õÊ¼»¯ºÃÓÑÁÐ±í
 		hyScrollPane.setViewportView(getJPanel11());
 		JLabel[] Labels = new JLabel[10];
 		String[] headimage = { "1.gif", "2.jpg", "2.jpg", "2.jpg", "1.gif", "1.gif", "2.jpg", "2.jpg", "2.jpg",
 				"1.gif" };
-		String[] Name = { "AAAA", "BBBB", "CCCC", "Ð¡Ã¨", "Tom", "Java", "sdfs", "Ò¹Ã¨", "ï¿½ï¿½**", "AAAA" };
+		String[] Name = { "AAAA", "BBBB", "CCCC", "Ð¡Ã¨", "Tom", "Java", "sdfs", "Ò¹Ã¨", "Àî**", "AAAA" };
 		for (int i = 0; i < Labels.length; i++) {
 			Labels[i] = new JLabel(Name[i], new ImageIcon("images/HeadImages/" + headimage[i]), JLabel.LEFT);
 			Labels[i].setVisible(true);
@@ -509,13 +509,13 @@ public class QQMainFace extends JFrame implements ActionListener {
 
 	}
 
-	private void getTab_GroupPanelts() { // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð±ï¿½
+	private void getTab_GroupPanelts() { // ³õÊ¼»¯ºÃÓÑÁÐ±í
 		hyScrollPane.setViewportView(getJPanel11());
 		JLabel[] Labels = new JLabel[10];
 		String[] headimage = { "1.gif", "3.jpg", "3.jpg", "3.jpg", "1.gif", "1.gif", "3.jpg", "3.jpg", "3.jpg",
 				"1.gif" };
-		String[] Name = { "Í¬ï¿½ï¿½AAAA", "Í¬ï¿½ï¿½BBBB", "Í¬ï¿½ï¿½CCCC", "Í¬ï¿½ï¿½Ð¡Ã¨", "TÍ¬ï¿½ï¿½om", "Í¬ï¿½ï¿½Java", "Í¬ï¿½ï¿½sdfs", "Í¬ï¿½ï¿½Ò¹Ã¨", "Í¬ï¿½ï¿½ï¿½ï¿½**",
-				"Í¬ï¿½ï¿½AAAA" };
+		String[] Name = { "Í¬ÊÂAAAA", "Í¬ÊÂBBBB", "Í¬ÊÂCCCC", "Í¬ÊÂÐ¡Ã¨", "TÍ¬ÊÂom", "Í¬ÊÂJava", "Í¬ÊÂsdfs", "Í¬ÊÂÒ¹Ã¨", "Í¬ÊÂÀî**",
+				"Í¬ÊÂAAAA" };
 		for (int i = 0; i < Labels.length; i++) {
 			Labels[i] = new JLabel(Name[i], new ImageIcon("images/HeadImages/" + headimage[i]), JLabel.LEFT);
 			Labels[i].setVisible(true);
@@ -525,13 +525,13 @@ public class QQMainFace extends JFrame implements ActionListener {
 
 	}
 
-	private void getTab_GroupPanelhmd() { // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð±ï¿½
+	private void getTab_GroupPanelhmd() { // ³õÊ¼»¯ºÃÓÑÁÐ±í
 		hyScrollPane.setViewportView(getJPanel11());
 		JLabel[] Labels = new JLabel[10];
 		String[] headimage = { "1.gif", "2.jpg", "3.jpg", "4.jpg", "1.gif", "1.gif", "2.jpg", "3.jpg", "4.jpg",
 				"1.gif" };
-		String[] Name = { "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½BBBB", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½CCCC", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡Ã¨", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½om", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Java", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½sdfs", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò¹Ã¨", "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½**",
-				"ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½AAAA" };
+		String[] Name = { "ºÚÃûµ¥1", "ºÚÃûµ¥BBBB", "ºÚÃûµ¥CCCC", "ºÚÃûµ¥Ð¡Ã¨", "ºÚÃûµ¥om", "ºÚÃûµ¥Java", "ºÚÃûµ¥sdfs", "ºÚÃûµ¥Ò¹Ã¨", "ºÚÃûµ¥Àî**",
+				"ºÚÃûµ¥AAAA" };
 		for (int i = 0; i < Labels.length; i++) {
 			Labels[i] = new JLabel(Name[i], new ImageIcon("images/HeadImages/" + headimage[i]), JLabel.LEFT);
 			Labels[i].setVisible(true);
